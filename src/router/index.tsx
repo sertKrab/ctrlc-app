@@ -24,6 +24,9 @@ const router = createBrowserRouter([
       { path: ROUTES.SETTINGS, element: <SettingsPage /> },
     ],
   },
-]);
+], {
+  // Routes stay written from "/"; the app's public base path (vite `base`) is added here.
+  basename: import.meta.env.BASE_URL.replace(/\/+$/, '') || '/',
+});
 
 export default router;
